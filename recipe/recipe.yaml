@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: hubspot-api-client
+  version: "13.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/h/hubspot-api-client/hubspot_api_client-${{ version }}.tar.gz
+  sha256: ee9bc41dbd6a424ba776780b861335a35f8aa849207d8c995b9879e416da8596
+
+build:
+  number: 1
+  noarch: python
+  script:
+    - echo ${{ version }} > ${{ SRC_DIR }}/VERSION
+    - ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - six >=1.9
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - urllib3 >=1.15
+    - six >=1.10
+    - certifi
+    - python-dateutil
+    - requests
+
+tests:
+  - python:
+      imports:
+        - hubspot
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: HubSpot API client
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/HubSpot/hubspot-api-python
+
+extra:
+  recipe-maintainers:
+    - rxm7706
